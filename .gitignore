@@ -1,0 +1,33 @@
+# Arquivo de variáveis de ambiente
+*.env
+
+# Pastas e arquivos do Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+
+# Virtualenv
+.env/
+.venv/
+*.venv
+venv/
+ENV/
+
+# Logs
+*.log
+
+# Configs locais
+*.local
+*.secret
+
+# Cache
+.cache/
+*.egg-info/
+
+# Docker
+*.pid
+*.sock
+docker-compose.override.yml
