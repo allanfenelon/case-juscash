@@ -1,0 +1,15 @@
+services:
+  analyze_processes_api:
+    build: .
+    container_name: analyze_processes_api
+    ports:
+      - "8000:8000"
+      - "8501:8501"
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+    volumes:
+      - ./src:/app/src
+      - ./main.py:/app/main.py
+      - ./dashboard:/app/dashboard
+      - ./requirements.txt:/app/requirements.txt
+    restart: unless-stopped

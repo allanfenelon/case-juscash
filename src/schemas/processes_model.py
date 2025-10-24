@@ -1,4 +1,4 @@
-import datetime
+from datetime import datetime
 from typing import List
 
 from pydantic import BaseModel, Field
@@ -38,3 +38,12 @@ class Processo(BaseModel):
     esfera: str = Field(description="Esfera da Justiça (Federal ou Estadual).")
     documentos: List[Documento]
     movimentos: List[Movimento]
+
+
+class LLMProcessOutput(BaseModel):
+    decision: str = Field(..., description="Decisão final do processo: 'approved', " \
+    "'rejected' ou 'incomplete'.")
+    rationale: str = Field(..., description="Justificativa detalhada da decisão baseada " \
+    "na política de negócio e nos dados fornecidos.")
+    citations: List[str] = Field(..., description="Lista de IDs de políticas (ex: 'POL-1') " \
+    "que fundamentam a decisão.")
