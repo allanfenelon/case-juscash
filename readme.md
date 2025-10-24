@@ -8,9 +8,9 @@ A solução é composta por uma API em FastAPI, uma interface visual em Streamli
 
 A aplicação (API + UI) está hospedada e acessível publicamente nos seguintes links:
 
-  * **Interface Visual (Streamlit):** `https://case-juscash-production.up.railway.app`
-  * **API (Swagger Docs):** `https://case-juscash-production.up.railway.app/docs`
-  * **API (Health Check):** `https://case-juscash-production.up.railway.app/health`
+  * **Interface Visual (Streamlit):** `https://dashboard-juscash.up.railway.app/`
+  * **API (Swagger Docs):** `https://api-juscash.up.railway.app/docs`
+  * **API (Health Check):** `https://api-juscash.up.railway.app/health/`
 
 ## 🌐 Link Local da Aplicação
 
