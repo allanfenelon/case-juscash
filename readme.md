@@ -1,3 +1,40 @@
+# Verificador de Processos Judiciais - JusCash Case
+
+Esta é a solução para o "Case Analista de ML/IA - Verificador de Processos Judiciais" da JusCash. O objetivo é automatizar a análise de processos judiciais, utilizando um LLM (Gemini) para consolidar a decisão (`approved`, `rejected`, `incomplete`) com base em uma Política de Negócio.
+
+A solução é composta por uma API em FastAPI, uma interface visual em Streamlit e um módulo de orquestração em Python para monitoramento e logging.
+
+## 🌐 Link Público da Aplicação
+
+A aplicação (API + UI) está hospedada e acessível publicamente nos seguintes links:
+
+  * **Interface Visual (Streamlit):** `[COLOQUE_A_URL_DA_SUA_UI_PÚBLICA_AQUI]`
+  * **API (Swagger Docs):** `[COLOQUE_A_URL_DA_SUA_API_AQUI]/docs`
+  * **API (Health Check):** `[COLOQUE_A_URL_DA_SUA_API_AQUI]/health`
+
+## 🛠️ Tecnologias Utilizadas
+
+  * **Backend:** Python, FastAPI
+  * **Frontend (UI):** Streamlit
+  * **LLM & Orquestração:** Google Gemini, LangChain
+  * **Deploy:** Docker, Railway (ou Render/etc.)
+  * **Validação:** Pydantic
+  * **Monitoramento:** Módulo de Orquestração customizado (Logging)
+
+## ⚙️ Configuração (Variáveis de Ambiente)
+
+Antes de executar o projeto localmente, é necessário configurar as variáveis de ambiente.
+
+1.  Renomeie o arquivo `.env.example` para `.env`.
+2.  Preencha o valor da sua `GOOGLE_API_KEY`:
+
+<!-- end list -->
+
+```ini
+# .env
+GOOGLE_API_KEY="SUA_API_KEY_AQUI"
+```
+
 ## 🚀 Executando Localmente com Docker
 
 Para executar a API em um ambiente isolado usando **Docker**, siga os passos abaixo:
@@ -10,12 +47,7 @@ docker-compose build
 docker-compose up
 ```
 
-A API estará disponível em:
-
-* **Aplicação:** [http://localhost:8000](http://localhost:8000)
-* **Endpoint de saúde:** [http://localhost:8000/health](http://localhost:8000/health)
-* **Documentação (Swagger UI):** [http://localhost:8000/docs](http://localhost:8000/docs)
-* **Rota de análise de processos:** `POST http://localhost:8000/processes/analyze`
+A API estará disponível em: `http://localhost:8000`
 
 Para executar em segundo plano:
 
@@ -29,4 +61,74 @@ Para verificar os logs:
 docker logs juscash-api
 ```
 
----
+-----
+
+## 🔗 Endpoints da API
+
+A documentação completa da API (OpenAPI/Swagger) está disponível automaticamente após a execução.
+
+  * **Documentação (Swagger UI):** `http://localhost:8000/docs`
+
+### Health Check
+
+Endpoint obrigatório para verificação de status.
+
+  * **Endpoint:** `GET /health`
+  * **Resposta (Sucesso):**
+    ```json
+    {
+      "status": "ok",
+      "timestamp": "2025-10-24T17:30:00.000Z"
+    }
+    ```
+
+### Análise de Processo
+
+Endpoint principal que recebe os dados do processo e retorna a análise do LLM.
+
+  * **Endpoint:** `POST /processes/analyze`
+  * **Body (Exemplo de Input):** (Deve seguir o `Processo` schema)
+    ```json
+    {
+      "numeroProcesso": "0001234-56.2023.4.05.8100",
+      "classe": "Cumprimento de Sentença contra a Fazenda Pública",
+      "orgaoJulgador": "19 VARA FEDERAL SOBRAL/CE",
+      "ultimaDistribuicao": "2024-11-18T23:15:44.1302",
+      "assunto": "Rural (Art. 48/51)",
+      "segredoJustica": false,
+      "justicaGratuita": true,
+      "siglaTribunal": "TRF5",
+      "esfera": "Federal",
+      "documentos": [
+        {
+          "id": "DOC-1-1",
+          "dataHoraJuntada": "2023-09-10T10:12:05.000",
+          "nome": "Sentença de Mérito",
+          "texto": "..."
+        },
+        {
+          "id": "DOC-1-2",
+          "dataHoraJuntada": "2023-12-12T09:05:30.000",
+          "nome": "Certidão de Trânsito em Julgado",
+          "texto": "..."
+        }
+      ],
+      "movimentos": [
+        {
+          "dataHora": "2024-01-20T11:22:33.000",
+          "descricao": "Iniciado cumprimento definitivo de sentença."
+        }
+      ]
+    }
+    ```
+  * **Resposta (Exemplo de Output):** (JSON Estruturado obrigatório)
+    ```json
+    {
+      "decision": "approved",
+      "rationale": "Trânsito em julgado comprovado e fase de execução iniciada. Valor da condenação informado e superior ao limite mínimo. Não se enquadra em nenhuma regra de rejeição.",
+      "citacoes": [
+        "POL-1",
+        "POL-2"
+      ]
+    }
+    ```
