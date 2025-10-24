@@ -27,6 +27,7 @@ Antes de executar o projeto localmente, é necessário configurar as variáveis 
 
 1.  Renomeie o arquivo `.env.example` para `.env`.
 2.  Preencha o valor da sua `GOOGLE_API_KEY`:
+3.  Preencha o valor `API_BASE_URL` com o link http://localhost:8000
 
 <!-- end list -->
 
