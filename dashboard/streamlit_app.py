@@ -1,14 +1,20 @@
 import logging
+import os
 from datetime import date, datetime
 
 import pandas as pd
 import requests
 import streamlit as st
+from dotenv import load_dotenv
+
+load_dotenv()
+
+BASE_URL = os.getenv("API_BASE_URL")
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-API_URL = "http://localhost:8000/processes/analyze"
+API_URL = BASE_URL + "/processes/analyze"
 
 PRESET_DATA = {
     "numeroProcesso": "0001234-56.2023.4.05.8100",
