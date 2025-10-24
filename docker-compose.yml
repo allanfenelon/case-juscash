@@ -1,16 +1,30 @@
+version: '3.8'
+
 services:
-  analyze_processes_api:
-    build: .
-    container_name: analyze_processes_api
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: api_service
     ports:
       - "8000:8000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY} 
+    volumes:
+      - ./src:/app/src 
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    container_name: dashboard_service
+    ports:
       - "8501:8501"
     environment:
-      GEMINI_API_KEY: ${GEMINI_API_KEY}
-      API_BASE_URL: ${API_BASE_URL}
+      - API_BASE_URL=${API_BASE_URL}
     volumes:
-      - ./src:/app/src
-      - ./main.py:/app/main.py
       - ./dashboard:/app/dashboard
-      - ./requirements.txt:/app/requirements.txt
+    depends_on:
+      - api
     restart: unless-stopped
